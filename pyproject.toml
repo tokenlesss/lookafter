@@ -1,0 +1,63 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "lookafter"
+version = "0.1.0"
+description = "See what your AI agent is doing, stop runaway loops and surprise bills, and re-run it for free. Two lines, for Python programs that call AI models."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Tokenless" }]
+keywords = ["ai", "agents", "llm", "debugging", "cost", "anthropic", "openai", "beginner"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Developers",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Programming Language :: Python :: 3.15",
+  "Topic :: Software Development :: Debuggers",
+  "Typing :: Typed",
+]
+dependencies = ["genai-prices>=0.4"]
+
+[project.urls]
+Homepage = "https://github.com/tokenlesss/lookafter"
+Issues = "https://github.com/tokenlesss/lookafter/issues"
+Changelog = "https://github.com/tokenlesss/lookafter/blob/main/CHANGELOG.md"
+
+[project.scripts]
+lookafter = "lookafter.__main__:main"
+
+[dependency-groups]
+dev = ["pytest", "ruff", "anthropic", "openai", "httpx"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/lookafter"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"AGENTS.md" = "lookafter/AGENTS.md"
+
+[tool.hatch.build.targets.sdist]
+include = ["/src", "/tests", "/README.md", "/AGENTS.md", "/CHANGELOG.md", "/LICENSE"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 160
+
+[tool.ruff.lint]
+# A watcher must never break the program it watches, so it catches everything on purpose.
+extend-ignore = ["BLE001", "S110", "FURB167"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S", "B", "PLR"]
