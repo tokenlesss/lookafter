@@ -2,6 +2,10 @@
 
 Building your first AI agent? Run it with lookafter, and see what it's doing. lookafter also stops it before it loops forever or runs up a bill.
 
+<video src="https://github.com/user-attachments/assets/84a12397-b63b-4d9b-92ac-4c73d577550e" controls width="720">
+  <a href="https://github.com/user-attachments/assets/84a12397-b63b-4d9b-92ac-4c73d577550e"><img src="https://raw.githubusercontent.com/tokenlesss/lookafter/main/docs/video.png" alt="Watch the video, 46 seconds: lookafter shows what an AI agent does and what it costs, and stops it when it loops." width="720"></a>
+</video>
+
 ```
 pip install lookafter
 lookafter run agent.py
